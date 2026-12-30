@@ -1,0 +1,28 @@
+# 最初の動作確認用。元カレンダー（primary / ホーム）は読むだけで、
+# 書き込み先はテスト用に新しく作った2つのカレンダーだけ。
+# 確認が済んだら、テスト用カレンダーは Google / iCloud 側で削除してよい。
+
+timezone = "Asia/Tokyo"
+window_past_days = 7
+window_future_days = 30      # テストなので短め
+workdir = "./test_run"       # ログと対応表は本番と分ける
+
+[icloud]
+apple_id = "your-apple-id@icloud.com"
+
+[google]
+client_secret_file = "C:/Users/<あなた>/calsync/client_secret.json"
+
+[safety]
+max_deletes_per_run = 5
+max_delete_ratio = 0.3
+
+[[jobs]]
+name = "test_google_to_icloud"
+source = { service = "google", calendars = ["primary"] }
+dest   = { service = "icloud", calendar = "calsyncテスト（Googleから）" }
+
+[[jobs]]
+name = "test_icloud_to_google"
+source = { service = "icloud", calendars = ["ホーム"] }
+dest   = { service = "google", calendar = "calsyncテスト（iCloudから）" }

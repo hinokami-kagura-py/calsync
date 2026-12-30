@@ -1,0 +1,33 @@
+# calsync の設定例。config.toml にコピーして使う。
+# パスワードやトークンはここに書かない（資格情報ストアに入れる）。
+
+timezone = "Asia/Tokyo"
+window_past_days = 7        # 過去何日分を同期するか
+window_future_days = 180    # 先何日分を同期するか
+
+[icloud]
+apple_id = "your-apple-id@icloud.com"
+
+[google]
+# Google Cloud で作った「デスクトップアプリ」の OAuth クライアント JSON の置き場所
+client_secret_file = "C:/Users/<あなた>/calsync/client_secret.json"
+
+[safety]
+max_deletes_per_run = 10    # 1回の実行で消してよいミラーの上限。超えたら削除だけ止める
+max_delete_ratio = 0.3      # ミラー全体に対する削除の割合の上限
+
+# まずはテスト用カレンダーで試す。名前は list-calendars で確認できる。
+# 同期先は「同期専用」に新しく作ったカレンダーにすること（メインは使えない）。
+
+[[jobs]]
+name = "google_to_icloud"
+source = { service = "google", calendars = ["primary"] }
+dest   = { service = "icloud", calendar = "Google（同期）" }
+mode = "full"               # busy_only にすると件名を「予定あり」にして場所・メモを落とす
+skip_declined = true        # 自分が「不参加」と答えた予定はコピーしない
+
+[[jobs]]
+name = "icloud_to_google"
+source = { service = "icloud", calendars = ["ホーム"] }
+dest   = { service = "google", calendar = "iCloud（同期）" }
+mode = "full"

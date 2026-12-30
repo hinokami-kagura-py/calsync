@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+# 自分の設定・認証ファイル・ログ（予定の件名が入る）は公開しない
+/config.toml
+/config.*.toml
+!/config.example.toml
+!/config.test.toml
+client_secret*.json
+calsync.lock
+logs/
+state/
+test_run/
+prod_run/
